@@ -1,0 +1,12 @@
+/data/users.json
+/data/bookings.json
+/data/profiles.json
+/data/*.tmp
+/.env
+/.env.*
+!/.env.example
+/.roomate-admin-key
+/node_modules/
+/dist/
+/.netlify/
+/ROOMATE-VSCode.zip

@@ -1,0 +1,17 @@
+{
+  "name": "roomate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ROOMATE roommate discovery service",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "start": "node server.js",
+    "build:netlify": "node scripts/build-netlify.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.7"
+  }
+}

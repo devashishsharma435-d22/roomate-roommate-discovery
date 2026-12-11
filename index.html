@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="google-site-verification" content="WjJ2-lfgYzStPNNeBov4ogGzS9cQOlJogkV1xJsmdtw">
+  <meta name="description" content="Explore ROOMATE, a roommate-discovery project preview for India, with clearly labeled sample profiles and filters for city, budget, move-in date, and lifestyle.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://roomate-final-2026.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ROOMATE">
+  <meta property="og:title" content="ROOMATE — Find roommates and shared homes across India">
+  <meta property="og:description" content="Explore ROOMATE, a roommate-discovery project preview for India, with clearly labeled sample profiles and filters for city, budget, move-in date, and lifestyle.">
+  <meta property="og:url" content="https://roomate-final-2026.netlify.app/">
+  <meta name="twitter:card" content="summary">
+  <title>ROOMATE — Find roommates and shared homes across India</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ROOMATE",
+      "url": "https://roomate-final-2026.netlify.app/",
+      "description": "A college project preview demonstrating roommate discovery across India. Directory profiles are fictional samples.",
+      "inLanguage": "en-IN"
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="india.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="ROOMATE home"><span class="brand-mark">r<span>.</span></span><span class="brand-name">ROOMATE</span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#discover" data-i18n="navFind">Find a roommate</a><a href="#how-it-works" data-i18n="navHow">How it works</a><a href="#about" data-i18n="navAbout">About ROOMATE</a><a href="#faq" data-i18n="navFaq">Project FAQ</a>
+    </nav>
+    <label class="language-control"><span class="visually-hidden">Website language</span><select id="language-select" aria-label="Website language"></select></label>
+    <button class="button button-dark nav-cta" id="auth-nav-button" data-open-signin>Sign in <span>↗</span></button>
+  </header>
+
+  <main id="home">
+    <section class="admin-view" id="admin-view" hidden>
+        <section class="admin-gate wrap" id="admin-gate" hidden>
+          <div class="admin-gate-card">
+            <div class="admin-gate-icon" aria-hidden="true">⌑</div>
+            <div class="eyebrow">ROOMATE · SECURE ADMIN</div>
+            <h1 id="admin-gate-title">Admin <em>sign in.</em></h1>
+            <p class="admin-gate-copy" id="admin-gate-copy">Sign in with an administrator account to manage roommate listings.</p>
+            <form class="gate-form" id="admin-login-form" hidden>
+              <label>Email address<input name="email" type="email" autocomplete="username" required maxlength="254" placeholder="admin@example.com"></label>
+              <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="200" placeholder="Your admin password"></label>
+              <p class="form-error" id="admin-login-error" role="alert" hidden></p>
+              <button class="button button-dark" type="submit">Sign in to admin <span>↗</span></button>
+            </form>
+            <form class="gate-form" id="admin-setup-form" hidden>
+              <label>Your name<input name="name" autocomplete="name" required maxlength="80" placeholder="Your name"></label>
+              <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+              <label class="setup-key-row" id="admin-setup-key-row" hidden>One-time deployment setup key<input name="setupKey" type="password" autocomplete="off" maxlength="512" placeholder="Paste the host setup key"></label>
+              <label>Create password<input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="200" placeholder="At least 12 characters"></label>
+              <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="200" placeholder="Enter it again"></label>
+              <p class="form-error" id="admin-setup-error" role="alert" hidden></p>
+              <button class="button button-dark" type="submit">Create administrator account <span>↗</span></button>
+            </form>
+            <div class="admin-gate-foot"><span class="secure-mark">●</span><span id="admin-gate-footnote">Protected with a private sign-in session.</span></div>
+          </div>
+        </section>
+        <div class="wrap" id="admin-dashboard" hidden>
+        <div class="admin-heading"><div><div class="eyebrow">ROOMATE · ADMIN</div><h1>Admin <em>control.</em></h1><p>Manage listings, booking terms, and payment records.</p></div><button class="button button-dark" data-exit-admin>← Back to website</button></div>
+        <div class="admin-notice"><b>Admin session active</b><span>Profile changes are available to administrators and are saved by the Node.js backend. User passwords are stored as salted hashes.</span></div>
+        <div class="admin-stats"><article><span>ACTIVE PROFILES</span><b id="admin-active-count">0</b></article><article><span>PAUSED PROFILES</span><b id="admin-paused-count">0</b></article><article><span>SAVED SHORTLISTS</span><b id="admin-saved-count">0</b></article></div>
+        <div class="admin-toolbar"><label class="admin-search">⌕ <input id="admin-search" type="search" placeholder="Search by name, role, or city"></label><button class="button button-dark" data-add-profile>＋ Add roommate</button></div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ROOMMATE</th><th>LOCATION</th><th>BUDGET / MONTH</th><th>MOVE-IN</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
+        <div class="admin-mobile-list" id="admin-mobile-list"></div>
+        <p class="admin-footnote">Paused profiles are hidden from public search. You can reactivate them at any time.</p>
+        <div class="booking-admin-heading"><div><div class="eyebrow">PAYMENTS · ADMIN ONLY</div><h2>Booking activity.</h2></div><p>Payment status is confirmed by the secure gateway integration.</p></div>
+        <div class="admin-table-wrap"><table class="admin-table booking-admin-table"><thead><tr><th>LISTING</th><th>ROOMATE USER</th><th>TYPE</th><th>AMOUNT</th><th>PAYMENT</th><th>DATE</th></tr></thead><tbody id="booking-rows"><tr><td colspan="6">Sign in as an administrator to load booking activity.</td></tr></tbody></table></div>
+        </div>
+    </section>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> ROOMATE · ROOMMATE DISCOVERY ACROSS INDIA</div>
+        <h1 data-i18n-html="heroHeading">Find a shared home<br>that feels like <em>your own.</em></h1>
+        <p class="hero-lede" data-i18n="heroDescription">Explore roommate listings with practical filters for location, budget, move-in timing, and day-to-day lifestyle.</p>
+        <a class="button button-lime" href="#discover"><span data-i18n="browseButton">Browse the directory</span> <span>↘</span></a>
+        <div class="hero-proof"><span class="proof-icon">⌖</span><p><strong>Search across India</strong><br><small>States, union territories, cities, and neighborhoods</small></p></div>
+      </div>
+      <div class="hero-art" aria-label="A welcoming shared home illustration">
+        <div class="sun"></div><div class="art-label"><span class="live-dot"></span> ROOM TO GROW</div>
+        <div class="room-art"><div class="window"><i></i><i></i><b></b></div><div class="plant"><i></i><i></i><i></i><b></b></div><div class="sofa"><i></i><b></b></div><div class="rug"></div><div class="table"><i></i></div><div class="lamp"><i></i><b></b></div><div class="frame"><i>HOME<br>IS A<br>FEELING</i></div></div>
+        <div class="match-note"><span class="note-icon">⌖</span><div><b>Search with clarity</b><small>Location · budget · lifestyle</small></div><span class="note-arrow">↗</span></div>
+        <div class="art-caption">A place that feels like yours.</div>
+      </div>
+      <div class="hero-orbit">✳</div>
+    </section>
+
+    <section id="discover" class="discover-section">
+      <div class="wrap">
+        <div class="section-top"><div><div class="eyebrow">ROOMATE DIRECTORY</div><h2 data-i18n="directoryTitle">Explore roommate listings.</h2></div><a href="#profiles" class="text-link"><span data-i18n="browseListings">Browse listings</span> <span>→</span></a></div>
+      <p class="sample-disclosure" id="sample-disclosure"><b>College project preview:</b> listings marked “Project sample” are fictional examples for demonstrating search and shortlist features. They do not represent real people or available housing.</p>
+        <form class="search-panel" id="search-form">
+          <label class="search-field"><span class="field-icon">⌖</span><span><small data-i18n="cityLabel">CITY / AREA</small><input id="city-input" type="text" placeholder="Any city or neighborhood" data-i18n-placeholder="cityPlaceholder"></span></label>
+          <label class="search-field"><span class="field-icon">⌁</span><span><small data-i18n="stateLabel">STATE / UT</small><select id="state-select"><option value="" data-i18n="allIndia">All India</option></select></span></label>
+          <label class="search-field"><span class="field-icon">▣</span><span><small data-i18n="moveInLabel">MOVE-IN</small><select id="movein-select"><option value="" data-i18n="anytime">Anytime</option><option>Nov 2026</option><option>Dec 2026</option><option>Jan 2027</option></select></span></label>
+          <label class="search-field"><span class="field-icon">₹</span><span><small data-i18n="budgetLabel">MONTHLY BUDGET</small><select id="budget-select"><option value="" data-i18n="anyBudget">Any budget</option><option value="15000" data-i18n="budget15">Up to ₹15,000</option><option value="20000" data-i18n="budget20">Up to ₹20,000</option><option value="25000" data-i18n="budget25">Up to ₹25,000</option></select></span></label>
+          <button class="button button-dark search-button" type="submit"><span>⌕</span> <span data-i18n="searchButton">Search listings</span></button>
+        </form>
+        <div class="filters-row"><div><button class="filter-chip active" data-filter="all"><span data-i18n="allListings">All listings</span> <span id="count-all">00</span></button><button class="filter-chip" data-filter="quiet" data-i18n="quietLiving">Quiet living</button><button class="filter-chip" data-filter="social" data-i18n="socialActive">Social & active</button><button class="filter-chip" data-filter="remote" data-i18n="workFromHome">Work from home</button></div><button class="sort-button" id="sort-button">↕ <span data-i18n="lowestBudget">Lowest budget</span></button></div>
+        <div class="profile-grid" id="profiles" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden><div>⌕</div><h3>No roommate listings yet</h3><p>ROOMATE’s directory is being prepared. Please check back as new listings become available.</p><button class="button button-dark" id="reset-search" hidden>Reset filters</button></div>
+        <div class="browse-bottom"><span><b id="shown-count">0</b> listings</span><button class="text-link" id="show-more">See everyone <span>→</span></button></div>
+      </div>
+    </section>
+
+    <section class="how-section wrap" id="how-it-works">
+      <div class="how-intro"><div class="eyebrow">A CLEARER SEARCH</div><h2>Make room for<br><em>better choices.</em></h2><p>Compare the details that matter when you are considering a shared home.</p><a href="#discover" class="text-link">Browse the directory <span>→</span></a></div>
+      <div class="steps-grid"><article class="step-card"><span class="step-num">01</span><div class="step-icon">⌕</div><h3>Set your search</h3><p>Choose a city or state, budget, and move-in window.</p></article><article class="step-card step-highlight"><span class="step-num">02</span><div class="step-icon">⌖</div><h3>Review the details</h3><p>Compare location, routines, and shared-living preferences.</p></article><article class="step-card"><span class="step-num">03</span><div class="step-icon">♡</div><h3>Save your shortlist</h3><p>Create an account to keep listings you want to revisit.</p></article></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="wrap about-wrap">
+        <div class="about-heading"><div class="eyebrow">ABOUT ROOMATE</div><h2>A considered way to find<br><em>your next shared home.</em></h2><p>ROOMATE brings roommate listings and the details that matter into one clear place. Search across Indian states and union territories, then narrow your options by location, budget, move-in timing, and living preferences.</p></div>
+        <div class="about-grid">
+          <article class="about-card"><span>01</span><div class="step-icon">⌖</div><h3>Search across India</h3><p>Browse by state or union territory, city, and neighborhood.</p></article>
+          <article class="about-card"><span>02</span><div class="step-icon">▤</div><h3>Compare the essentials</h3><p>Review monthly budget, move-in timing, and shared-living preferences.</p></article>
+          <article class="about-card"><span>03</span><div class="step-icon">♡</div><h3>Keep a shortlist</h3><p>Sign in to save listings and return to the options you are considering.</p></article>
+        </div>
+        <p class="about-note"><b>Listing information:</b> ROOMATE publishes directory listings as they become available. Please confirm all details, availability, and terms before making a housing decision.</p>
+      </div>
+    </section>
+    <section class="project-faq" id="faq" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <div class="project-faq-heading">
+          <div class="eyebrow">ROOMATE PROJECT GUIDE</div>
+          <h2 id="faq-heading">A clear look at this <em>preview.</em></h2>
+          <p>ROOMATE is a student project that demonstrates a roommate directory and shortlist workflow. Here is what the current preview does—and what its examples mean.</p>
+        </div>
+        <div class="project-faq-grid">
+          <article class="project-faq-item">
+            <h3>Are the roommate profiles real?</h3>
+            <p>No. The current directory entries are fictional project samples. They do not describe real people, rooms, or current housing availability.</p>
+          </article>
+          <article class="project-faq-item">
+            <h3>What can I search by?</h3>
+            <p>Try a city or neighborhood, an Indian state or union territory, monthly budget, move-in timing, or a shared-living preference.</p>
+          </article>
+          <article class="project-faq-item">
+            <h3>Can I save a shortlist?</h3>
+            <p>Yes. Create an account or sign in, then save sample profiles to revisit them in your shortlist.</p>
+          </article>
+          <article class="project-faq-item">
+            <h3>Can I book a room or pre-book?</h3>
+            <p>Only active, non-sample listings with owner-provided amounts and booking terms can start checkout. Without Razorpay credentials, ROOMATE shows a demo checkout that never takes money. With a gateway configured, a payment records a request; the listing owner still has to confirm room availability.</p>
+          </article>
+          <article class="project-faq-item">
+            <h3>How should I use the sample details?</h3>
+            <p>Use them to explore the interface and filters only. Do not rely on a sample profile for a housing decision.</p>
+          </article>
+          <article class="project-faq-item">
+            <h3>How does the shortlist work?</h3>
+            <p>After signing in, save a profile from the directory. Your account can keep that sample on your personal shortlist.</p>
+          </article>
+          <article class="project-faq-item">
+            <h3>Does ROOMATE take payment for project samples?</h3>
+            <p>No. Fictional sample profiles cannot be booked or paid for; their buttons only show the demo flow. Real listings need explicit booking and refund terms, and payments are processed by Razorpay only after the site owner configures the merchant credentials.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="closing-cta"><div class="wrap cta-inner"><div><div class="eyebrow">ROOMATE · SHARED LIVING, MADE CLEARER</div><h2>Start with a location.<br>Explore your <em>options.</em></h2></div><a class="button button-dark" href="#discover">Explore the directory <span>↗</span></a><span class="cta-flower">✳</span></div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#home" aria-label="ROOMATE home"><span class="brand-mark">r<span>.</span></span><span class="brand-name">ROOMATE</span></a><span data-i18n="footerTagline">Roommate discovery across India.</span><span>© 2026 ROOMATE · <a href="#admin" id="admin-nav-link" class="footer-admin-link">Admin</a></span></div></footer>
+
+  <div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" aria-label="Close dialog">×</button><div id="modal-content"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="locales.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
